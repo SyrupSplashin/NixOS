@@ -15,9 +15,6 @@
     openssh = {
       enable = true;
     };
-    gnome = {
-      # gcr-ssh-agent.enable = false;
-    };
     xserver = {
       enable = true;
       xkb = {
@@ -30,8 +27,9 @@
     desktopManager = {
       gnome.enable = true;
     };
-    zfs = {
-      autoScrub.enable = true;
+    gnome = {
+      gnome-keyring.enable = true;
+      # gcr-ssh-agent.enable = false;
     };
     resolved = {
       enable = true;
@@ -39,9 +37,6 @@
     tailscale = {
       enable = true;
       useRoutingFeatures = "client";
-    };
-    gnome = {
-      gnome-keyring.enable = true;
     };
     flatpak = {
       enable = true;

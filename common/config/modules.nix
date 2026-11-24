@@ -1,8 +1,5 @@
 {
   programs = {
-    nixvim = {
-      enable = true;
-    };
     firefox = {
       enable = true;
     };
@@ -15,9 +12,6 @@
     hyprland = {
       enable = true;
       xwayland.enable = true;
-    };
-    ssh = {
-      # startAgent = true;
     };
   };
 }

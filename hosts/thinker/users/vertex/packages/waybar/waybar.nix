@@ -1,9 +1,7 @@
-{ config, pkgs, ...}: {
-  programs.waybar = {
-    enable = true;
-    style = ./style.css;
-    settings = [
-      {
+{ ... }:
+{
+  programs.waybar.settings = [
+    {
       output = "eDP-1";
       layer = "top";
       height = 32;
@@ -11,7 +9,7 @@
       margin-right = 10;
       margin-left = 10;
       spacing = 0;
-# Modules
+      # Modules
       modules-left = [
         "custom/logo"
         "hyprland/workspaces"
@@ -27,7 +25,7 @@
         "tray"
         "idle_inhibitor"
       ];
-# Module Config
+      # Module Config
       "hyprland/workspaces" = {
         all-outputs = true;
         format = "";
@@ -62,26 +60,35 @@
         format-muted = " ";
         format-icons = {
           headphone = "";
-          default = ["" "" ""];
+          default = [
+            ""
+            ""
+            ""
+          ];
         };
-        on-click = "pavucontrol";
+        on-click = "easyeffects";
       };
       "battery" = {
         states = {
-	  warning = 30;
-	  critical = 15;
-	};
-	format = "{capacity}% {icon}";
-	format-full = "{capacity}% {icon}";
+          warning = 30;
+          critical = 15;
+        };
+        format = "{capacity}% {icon}";
+        format-full = "{capacity}% {icon}";
         format-charging = "{capacity}% 󰂄";
         format-plugged = "{capacity}% ";
         format-alt = "{time} {icon}";
-	format-icons = ["" "" "" "" ""];
+        format-icons = [
+          ""
+          ""
+          ""
+          ""
+          ""
+        ];
       };
       "custom/logo" = {
         format = "";
       };
     }
-    ];
-  };
+  ];
 }

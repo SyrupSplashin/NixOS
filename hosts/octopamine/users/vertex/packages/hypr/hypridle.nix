@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ ... }:
 {
   services.hypridle = {
     enable = true;
@@ -7,15 +7,14 @@
         lock_cmd = "pidof hyprlock || hyprlock";
         before_sleep_cmd = "loginctl lock-session";
         after_sleep_cmd = "hyprctl dispatch dpms on";
-
       };
       listener = [
         {
-          timeout = "300"; # 5mins
+          timeout = 300; # 5mins
           on-timeout = "loginctl lock-session";
         }
         {
-          timeout = "450"; # 7.5mins
+          timeout = 450; # 7.5mins
           on-timeout = "hyprctl dispatch dpms off";
           on-resume = "hyprctl dispatch dpms on";
         }

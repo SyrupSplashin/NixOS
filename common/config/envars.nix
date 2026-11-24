@@ -1,7 +1,7 @@
 {
   environment.variables = rec {
     VISUAL = "nvim";
-    EDITOR = "$VISUAL";
+    EDITOR = VISUAL;
     MANPAGER = "nvim +Man!";
   };
 }

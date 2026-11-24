@@ -8,11 +8,9 @@
 
     # Core System Tools
     wget
-    git
     wl-clipboard # wayland clipboard utility
 
     # Terminal & CLI
-    kitty # terminal emulator
     stormy # CLI utility that displays weather
 
     # Development Tools
@@ -26,7 +24,6 @@
     p7zip # 7zip archive tool
 
     # File Management & Viewers
-    zathura # document viewer
     nemo # file manager
     imv # image viewer
     celluloid # mpv frontend

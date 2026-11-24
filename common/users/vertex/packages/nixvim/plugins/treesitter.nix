@@ -5,22 +5,8 @@
     plugins.treesitter = {
       enable = true;
 
-      # TODO: Don't think I need this as nixGrammars is true which should auto install these???
+      # nixGrammars is enabled by default in Nixvim and manages parsers declaratively
       settings = {
-        ensureInstalled = [
-          "bash"
-          "c"
-          "diff"
-          "html"
-          "lua"
-          "luadoc"
-          "markdown"
-          "markdown_inline"
-          "query"
-          "vim"
-          "vimdoc"
-        ];
-
         highlight = {
           enable = true;
 

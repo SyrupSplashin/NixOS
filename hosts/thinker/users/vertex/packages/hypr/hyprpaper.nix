@@ -1,9 +1,14 @@
-{ config, pkgs, ...}: {
+{ ... }:
+{
   services.hyprpaper = {
-	enable = true;
-	settings = {
-		preload = "${./background/Background_Landscape.png}";
-		wallpaper = "eDP-1,${./background/Background_Landscape.png}";
-	};
+    enable = true;
+    settings = {
+      wallpaper = [
+        {
+          monitor = "eDP-1";
+          path = "${./background/Background_Landscape.png}";
+        }
+      ];
+    };
   };
 }

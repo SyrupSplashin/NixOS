@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ...}:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   zfsCompatibleKernelPackages = lib.filterAttrs (
     name: kernelPackages:
@@ -15,4 +20,5 @@ in
 {
   # Note this might jump back and forth as kernels are added or removed.
   boot.kernelPackages = latestKernelPackage;
+  services.zfs.autoScrub.enable = true;
 }

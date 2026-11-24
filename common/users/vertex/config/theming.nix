@@ -1,12 +1,5 @@
 { pkgs, ... }:
 {
-  xdg.portal = {
-    enable = true;
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-gtk
-    ];
-    config.common.default = "gtk";
-  };
   gtk = {
     enable = true;
     cursorTheme = {
@@ -34,7 +27,6 @@
   };
   home.pointerCursor = {
     gtk.enable = true;
-    # x11.enable = true;
     name = "BreezeX-RosePine-Linux";
     package = pkgs.rose-pine-cursor;
     size = 16;

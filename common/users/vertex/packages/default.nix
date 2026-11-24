@@ -1,6 +1,8 @@
-{ config, pkgs, ...}: {
+{ ... }:
+{
   imports = [
     ./hypr
+    ./waybar
     ./zathura
     ./rofi
     ./kitty

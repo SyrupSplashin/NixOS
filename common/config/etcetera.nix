@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   #############################
   ### EXPERIMENTAL FEATURES ###
@@ -16,5 +17,13 @@
     rtkit.enable = true;
     polkit.enable = true;
     pam.services.hyprlock = { };
+  };
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    config.hyprland.default = [
+      "hyprland"
+      "gtk"
+    ];
   };
 }

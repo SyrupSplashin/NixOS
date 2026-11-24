@@ -2,18 +2,23 @@
 
 This repository contains my personal NixOS configuration files, built on NixOS's unstable channel.
 
+## Hosts
+
+- **octopamine** - Home desktop (AMD + NVIDIA, LUKS + FIDO2, gaming, virtualization, Samba)
+- **thinker** - ThinkPad T480s laptop (Intel, ZFS on root, Dvorak)
+
 ## Repository Structure
 
 ### Branch Structure
 
-- **unable** - Stable production configuration to be used as a restore point on existing systems or a starting point on new systems.
-- **unstable-dev** - Development branch where I test changes and verify stability before merging to prod, this is what I run day-to-day on my systems.
+- **stable** - Stable production configuration to be used as a restore point on existing systems or a starting point on new systems.
+- **unstable-dev** - Development branch where I test changes and verify stability before merging to prod; this is what I run day-to-day on my systems.
 
 ### File Structure
 
 - `flake.nix` - The entry point for the configuration
-- `hosts/` - Host-specific configuration files
-- `common/` - Shared configuration files used across multiple hosts
+- `hosts/` - Host-specific system and Home Manager configuration files
+- `common/` - Shared system and Home Manager configuration files used across hosts
 
 ## Purpose
 
@@ -27,7 +32,7 @@ This repository serves three primary functions:
 
 - This configuration is personalized for my specific hardware and workflow
 - All changes to the production branch have been tested
-- Configurations use the nixos-unstable channel
+- Configurations use the `nixos-unstable` channel
 
 ## License
 

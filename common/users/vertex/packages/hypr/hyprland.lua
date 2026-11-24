@@ -57,7 +57,7 @@ hl.window_rule({
 })
 
 
-local suppressMaximizeRule = hl.window_rule({
+hl.window_rule({
     -- Ignore maximize requests from all apps. You'll probably like this.
     name  = "suppress-maximize-events",
     match = { class = ".*" },
@@ -182,9 +182,9 @@ hl.workspace_rule({ workspace = "8", persistent = true})
 hl.workspace_rule({ workspace = "9", persistent = true})
 hl.workspace_rule({ workspace = "10", persistent = true})
 
--- ------- --
--- Laytout --
--- ------- --
+-- ------ --
+-- Layout --
+-- ------ --
 
 -- General Configuration
 hl.config({

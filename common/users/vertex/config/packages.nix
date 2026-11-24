@@ -22,8 +22,6 @@
     gimp # advanced image editing and manipulation
 
     # System & Desktop Integration
-    xdg-desktop-portal-hyprland # desktop portal for hyprland compositor
-    xdg-desktop-portal-gtk # gtk implementation of desktop portals
     swaynotificationcenter # notification daemon for wayland
     gnome-themes-extra # additional gtk themes including adwaita-dark
     adwaita-qt # qt theme matching gnome adwaita

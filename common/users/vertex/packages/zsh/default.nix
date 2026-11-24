@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ ... }:
 {
   programs.zsh = {
     enable = true;
@@ -16,15 +16,9 @@
       zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
       zstyle ':completion:*' list-colors "''${(s.:.)LS_COLORS}"
       zstyle ':completion:*' menu select
-      if [ -x "$(command -v tmux)" ] && [ -n "''${DISPLAY}" ] && [ -z "''${TMUX}" ]; then
-          exec tmux new-session -A -s ''${USER} >/dev/null 2>&1
+      if [[ $- == *i* ]] && [ -x "$(command -v tmux)" ] && [ -n "''${WAYLAND_DISPLAY:-''${DISPLAY:-}}" ] && [ -z "''${TMUX:-}" ]; then
+          exec tmux new-session -A -s "''${USER}"
       fi
     '';
-    plugins = [
-      {
-        name = "zsh-syntax-highlighting";
-        src = pkgs.zsh-syntax-highlighting;
-      }
-    ];
   };
 }
