@@ -1,11 +1,4 @@
-{
-  config,
-  pkgs,
-  lib,
-  inputs,
-  ...
-}:
-
+{ pkgs, ... }:
 {
   imports = [
     ./hardware-configuration-desktop.nix

@@ -7,8 +7,8 @@
     extraPackages = with pkgs; [
       # Used to format Lua code
       stylua
-      #nix script
-      nixfmt-rfc-style
+      # nix formatter
+      nixfmt
       # markdown and others
       prettierd
     ];

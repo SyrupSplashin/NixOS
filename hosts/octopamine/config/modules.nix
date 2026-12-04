@@ -1,5 +1,0 @@
-{
-  hardware = {
-    # xone.enable = true;
-  };
-}

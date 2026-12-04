@@ -20,19 +20,19 @@
 
   outputs =
     {
+      self,
       nixpkgs,
       home-manager,
-      nixvim,
-      stormy,
       ...
     }@inputs:
     let
+      system = "x86_64-linux";
       mkHost =
         hostName:
         nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
+          inherit system;
           specialArgs = {
-            inherit inputs nixvim stormy;
+            inherit inputs;
           };
           modules = [
             ./hosts/${hostName}/configuration.nix
@@ -43,7 +43,7 @@
                 useUserPackages = true;
                 backupFileExtension = "hm-backup";
                 extraSpecialArgs = {
-                  inherit inputs nixvim;
+                  inherit inputs;
                 };
                 users.vertex = {
                   imports = [
@@ -56,6 +56,8 @@
         };
     in
     {
+      formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt;
+
       nixosConfigurations = {
         thinker = mkHost "thinker"; # ThinkPad T480s
         octopamine = mkHost "octopamine"; # Home Desktop

@@ -1,11 +1,9 @@
-{
-  nixvim,
-  ...
-}:
+{ inputs, ... }:
 {
   imports = [
     ./packages
     ./config
-    nixvim.homeModules.nixvim
+    inputs.nixvim.homeModules.nixvim
   ];
 }
+

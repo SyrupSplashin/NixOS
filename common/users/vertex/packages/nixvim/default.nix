@@ -15,7 +15,7 @@
     ./plugins/kickstart/plugins/indent-blankline.nix
     ./plugins/kickstart/plugins/lint.nix
     ./plugins/kickstart/plugins/autopairs.nix
-    ./plugins/kickstart/plugins/neo-tree.nix
+    ./plugins/kickstart/plugins/nvim-tree.nix
 
     # NOTE: Custom plugins
     ./plugins/custom/plugins/tmux-navigator.nix
@@ -128,9 +128,6 @@
 
       # See `:help hlsearch`
       hlsearch = true;
-
-      # To fix warning from obsidian.nvim
-      # legacy_commands = false;
     };
 
     # [[ Basic Keymaps ]]
@@ -229,14 +226,14 @@
     autoCmd = [
       # Highlight when yanking (copying) text
       #  Try it with `yap` in normal mode
-      #  See `:help vim.highlight.on_yank()`
+      #  See `:help vim.hl.on_yank()`
       {
         event = [ "TextYankPost" ];
         desc = "Highlight when yanking (copying) text";
         group = "kickstart-highlight-yank";
         callback.__raw = ''
           function()
-            vim.highlight.on_yank()
+            vim.hl.on_yank()
           end
         '';
       }

@@ -9,9 +9,9 @@
   # Entrypoint file that Hyprland reads
   xdg.configFile."hypr/hyprland.lua".text = ''
     -- Load base configuration
-    dofile(os.getenv("HOME") .. "/.config/hypr/common.lua")
+    require("common")
 
     -- Load host/device overrides
-    dofile(os.getenv("HOME") .. "/.config/hypr/device.lua")
+    require("device")
   '';
 }

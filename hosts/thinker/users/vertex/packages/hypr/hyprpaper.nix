@@ -1,4 +1,7 @@
-{ ... }:
+{ inputs, ... }:
+let
+  bgDir = "${inputs.self}/common/users/vertex/packages/hypr/background";
+in
 {
   services.hyprpaper = {
     enable = true;
@@ -6,7 +9,7 @@
       wallpaper = [
         {
           monitor = "eDP-1";
-          path = "${./background/Background_Landscape.png}";
+          path = "${bgDir}/Background_Landscape.png";
         }
       ];
     };

@@ -18,5 +18,6 @@
       enable = true;
       enableGraphical = true;
     };
+    # xone.enable = true;
   };
 }
