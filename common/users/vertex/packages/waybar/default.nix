@@ -16,6 +16,7 @@
       ];
       "hyprland/workspaces" = {
         all-outputs = true;
+        move-to-monitor = true;
         format = "";
         format-window-separator = "\n";
       };

@@ -59,7 +59,7 @@
     ipcalc # ip subnet calculator for network planning
     wavemon # wireless network monitoring in terminal
     winbox # mikrotik router configuration tool
-    protonvpn-gui # ProtonVPN Graphical Client
+    proton-vpn # ProtonVPN Graphical Client
     zenmap # nmap GUI/frontend
 
     # Download & Transfer
@@ -74,6 +74,7 @@
     which # locate commands in path
     tree # display directory structure as tree
     keymapp # Firmware flasher for ZSA
+    antigravity-cli # Antigravity CLI TUI
 
     # Fun & Miscellaneous
     rofimoji # emoji picker for rofi launcher

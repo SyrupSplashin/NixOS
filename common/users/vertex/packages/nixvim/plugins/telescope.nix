@@ -124,7 +124,7 @@
           function()
             require('telescope.builtin').current_buffer_fuzzy_find(
               require('telescope.themes').get_dropdown {
-                winblend = 10,
+                winblend = 0,
                 previewer = false
               }
             )
@@ -158,7 +158,7 @@
         action.__raw = ''
           function()
             require('telescope.builtin').find_files {
-              cwd = vim.fn.stdpath 'config'
+              cwd = '/etc/nixos/common/users/vertex/packages/nixvim'
             }
           end
         '';

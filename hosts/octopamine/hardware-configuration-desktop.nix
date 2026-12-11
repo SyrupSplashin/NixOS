@@ -14,9 +14,9 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  boot.initrd = {
-    systemd.enable = true;
-  };
+  # boot.initrd = {
+  #   systemd.enable = true;
+  # };
   boot.initrd.availableKernelModules = [
     "nvme"
     "xhci_pci"

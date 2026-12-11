@@ -6,6 +6,10 @@ hl.monitor({
     scale = 1,
 })
 
+-- Workspace Rules
+hl.workspace_rule({ workspace = "1",  monitor = "eDP-1", default = true, persistent = true })
+hl.workspace_rule({ workspace = "10", persistent = true })
+
 -- General Configuration
 hl.config({
     general = {

@@ -56,9 +56,8 @@
           # "<S-Tab>" = "cmp.mapping.select_prev_item()";
 
           # Manually trigger a completion from nvim-cmp.
-          #  Generally you don't need this, because nvim-cmp will display
-          #  completions whenever it has completion options available.
-          "<C-Space>" = "cmp.mapping.complete {}";
+          #  Using <M-Space> to avoid colliding with tmux's <C-Space> prefix.
+          "<M-Space>" = "cmp.mapping.complete {}";
 
           # Think of <c-l> as moving to the right of your snippet expansion.
           #  So if you have a snippet that's like:
@@ -70,6 +69,7 @@
           # <c-h> is similar, except moving you backwards.
           "<C-l>" = ''
             cmp.mapping(function()
+              local luasnip = require('luasnip')
               if luasnip.expand_or_locally_jumpable() then
                 luasnip.expand_or_jump()
               end
@@ -77,6 +77,7 @@
           '';
           "<C-h>" = ''
             cmp.mapping(function()
+              local luasnip = require('luasnip')
               if luasnip.locally_jumpable(-1) then
                 luasnip.jump(-1)
               end
@@ -121,6 +122,10 @@
           # https://nix-community.github.io/nixvim/plugins/cmp-nvim-lsp-signature-help.html
           {
             name = "nvim_lsp_signature_help";
+          }
+          # https://nix-community.github.io/nixvim/plugins/cmp-buffer.html
+          {
+            name = "buffer";
           }
         ];
       };

@@ -26,13 +26,26 @@
   ];
   programs.nixvim = {
     enable = true;
+    nixpkgs.useGlobalPackages = true;
     colorschemes = {
-      # https://nix-community.github.io/nixvim/colorschemes/tokyonight/index.html
+      # https://nix-community.github.io/nixvim/colorschemes/catppuccin/index.html
       catppuccin = {
         enable = true;
         settings = {
           flavour = "mocha";
           transparent_background = true;
+          integrations = {
+            cmp = true;
+            fidget = true;
+            gitsigns = true;
+            indent_blankline.enabled = true;
+            mini.enabled = true;
+            nvimtree = true;
+            render_markdown = true;
+            telescope.enabled = true;
+            treesitter = true;
+            which_key = true;
+          };
         };
       };
     };
@@ -52,7 +65,6 @@
     clipboard = {
       providers = {
         wl-copy.enable = true; # For Wayland
-        xsel.enable = true; # For X11
       };
 
       # Sync clipboard between OS and Neovim
@@ -174,42 +186,6 @@
         mode = "n";
         key = "<down>";
         action = "<cmd>echo 'Use j to move!!'<CR>";
-      }
-      # Keybinds to make split navigation easier.
-      #  Use CTRL+<hjkl> to switch between windows
-      #
-      #  See `:help wincmd` for a list of all window commands
-      {
-        mode = "n";
-        key = "<C-h>";
-        action = "<C-w><C-h>";
-        options = {
-          desc = "Move focus to the left window";
-        };
-      }
-      {
-        mode = "n";
-        key = "<C-l>";
-        action = "<C-w><C-l>";
-        options = {
-          desc = "Move focus to the right window";
-        };
-      }
-      {
-        mode = "n";
-        key = "<C-j>";
-        action = "<C-w><C-j>";
-        options = {
-          desc = "Move focus to the lower window";
-        };
-      }
-      {
-        mode = "n";
-        key = "<C-k>";
-        action = "<C-w><C-k>";
-        options = {
-          desc = "Move focus to the upper window";
-        };
       }
     ];
 

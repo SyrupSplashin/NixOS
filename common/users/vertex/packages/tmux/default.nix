@@ -33,6 +33,7 @@
       bind C-Space send-prefix
       set -g default-terminal "tmux-256color"
       set -g status-position top
+      set -g window-status-current-style "default"
       setw -g mouse on
       setw -g mode-keys vi
       set -g status 2

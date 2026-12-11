@@ -13,6 +13,10 @@ hl.monitor({
     transform = 1,
 })
 
+-- Workspace Rules (startup defaults per monitor)
+hl.workspace_rule({ workspace = "1",  monitor = "DP-2",     default = true, persistent = true })
+hl.workspace_rule({ workspace = "10", monitor = "HDMI-A-1", default = true, persistent = true })
+
 --Environment Variables
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
 hl.env("XDG_SESSION_TYPE", "wayland")

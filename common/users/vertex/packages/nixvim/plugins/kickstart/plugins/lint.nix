@@ -1,5 +1,12 @@
+{ pkgs, ... }:
 {
   programs.nixvim = {
+    extraPackages = with pkgs; [
+      statix
+      deadnix
+      ruff
+    ];
+
     # Linting
     # https://nix-community.github.io/nixvim/plugins/lint/index.html
     plugins.lint = {
@@ -7,7 +14,11 @@
 
       # NOTE: Enabling these will cause errors unless these tools are installed
       lintersByFt = {
-        nix = [ "nix" ];
+        nix = [
+          "statix"
+          "deadnix"
+        ];
+        python = [ "ruff" ];
         #clojure = ["clj-kondo"];
         #dockerfile = ["hadolint"];
         #inko = ["inko"];

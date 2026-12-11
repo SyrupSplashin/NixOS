@@ -16,8 +16,8 @@
     };
     logitech.wireless = {
       enable = true;
-      enableGraphical = true;
     };
     # xone.enable = true;
   };
+  programs.solaar.enable = true;
 }
